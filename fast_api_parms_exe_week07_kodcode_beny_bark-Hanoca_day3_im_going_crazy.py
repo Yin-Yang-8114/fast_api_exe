@@ -1,6 +1,5 @@
 from fastapi import FastAPI,HTTPException
-
-
+from pydantic import BaseModel
 main=  FastAPI()
 
 # question 01 
@@ -35,10 +34,19 @@ def get_studend_by_city(city=None):
 
 
 # question 03 
-"""
-אני צריך ללמוד את זה לעומק אני לא יודע לענות על זה כרגע 
+class StudentIn(BaseModel):
+    name:str
+    age:int
+    city:str
 
-"""
+@main.post("/students",status_code=201)
+def post_student(student:StudentIn):
+    new_id = len(students)+1
+    if student.age < 16:
+        raise HTTPException(status_code=400,detail="age canot be est then 16")
+    students.append({"id":new_id,"name":student.name,"age":student.age,"city":student.city})
+    return "added successfully"
+
 
 
 
@@ -46,9 +54,9 @@ def get_studend_by_city(city=None):
 
 """
 
-POST /students  {"name": "Noa", "age": "abc", "city": "Eilat"}
-POST /students  {"name": "Noa", "age": 10, "city": "Eilat"}
-POST /students  {"name": "Noa", "city": "Eilat"}
+POST /students  {"name": "Noa", "age": "abc", "city": "Eilat"} - 422 Unprocessable Content
+POST /students  {"name": "Noa", "age": 10, "city": "Eilat"} -400 age canot be lest then 16
+POST /students  {"name": "Noa", "city": "Eilat"} -404 not found
 """
 
 
