@@ -19,7 +19,7 @@ from fastapi import FastAPI
 main= FastAPI()
 
 @main.get("/")
-def get():
+def get_message():
     return {"message": "Hello from my first server!"}
 
 
